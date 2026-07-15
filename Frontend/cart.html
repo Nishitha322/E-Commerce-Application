@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart — ShopElite</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo">
+      <div class="logo-icon">🛍</div>
+      Shop<span>Elite</span>
+    </a>
+    <div class="navbar-search">
+      <input id="nav-search-input" type="text" placeholder="Search products...">
+      <button id="nav-search-btn">Search</button>
+    </div>
+    <nav class="navbar-nav">
+      <a href="index.html"    class="nav-link">Home</a>
+      <a href="products.html" class="nav-link">Products</a>
+      <a href="orders.html"   class="nav-link hide-mobile">Orders</a>
+      <a href="cart.html"     class="nav-link active nav-cart-badge">
+        🛒 Cart <span id="cart-badge" class="cart-count">0</span>
+      </a>
+      <div id="auth-links">
+        <a href="login.html"    class="btn btn-outline btn-sm">Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+      </div>
+      <div id="user-menu" class="hidden" style="display:flex;align-items:center;gap:8px">
+        <a href="dashboard.html" class="nav-link">👤 <span id="nav-username"></span></a>
+        <button id="logout-btn" class="btn btn-secondary btn-sm">Logout</button>
+      </div>
+    </nav>
+    <button class="navbar-hamburger" id="hamburger">☰</button>
+  </div>
+  <div id="mobile-nav" class="hidden" style="background:rgba(15,23,42,.98);padding:12px 24px;border-top:1px solid rgba(255,255,255,.06)">
+    <a href="products.html" class="nav-link" style="display:block;padding:10px 0">Products</a>
+    <a href="orders.html"   class="nav-link" style="display:block;padding:10px 0">Orders</a>
+    <a href="dashboard.html" class="nav-link" style="display:block;padding:10px 0">Dashboard</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <h1>Shopping Cart</h1>
+  <p>Review your items before checkout</p>
+  <div class="breadcrumb">
+    <a href="index.html">Home</a><span>/</span><span class="current">Cart</span>
+  </div>
+</div>
+
+<section class="section-sm" style="background:#f8fafc">
+  <div class="container">
+    <div class="cart-layout">
+      <!-- Cart Items -->
+      <div>
+        <div class="cart-table">
+          <div class="cart-table-header">
+            <div>Product</div>
+            <div>Price</div>
+            <div>Quantity</div>
+            <div>Total</div>
+            <div></div>
+          </div>
+          <div id="cart-items"></div>
+        </div>
+      </div>
+
+      <!-- Cart Summary -->
+      <div class="cart-summary">
+        <h3>Order Summary</h3>
+        <div class="summary-row">
+          <span>Items (<span id="cart-item-count">0</span>)</span>
+          <span id="cart-subtotal">₹0</span>
+        </div>
+        <div class="summary-row">
+          <span>Delivery</span>
+          <span id="cart-shipping">FREE</span>
+        </div>
+        <div class="summary-row total">
+          <span>Total</span>
+          <span id="cart-total">₹0</span>
+        </div>
+        <div class="coupon-group">
+          <input class="form-input" type="text" placeholder="Coupon code">
+          <button class="btn btn-secondary btn-sm" onclick="showToast('Invalid coupon code','warning')">Apply</button>
+        </div>
+        <a href="checkout.html" class="btn btn-primary btn-lg" style="width:100%;justify-content:center;margin-bottom:12px">
+          Proceed to Checkout →
+        </a>
+        <a href="products.html" class="btn btn-secondary" style="width:100%;justify-content:center">
+          Continue Shopping
+        </a>
+        <div style="margin-top:20px;padding:14px;background:#f0fdf4;border-radius:12px;border:1px solid #bbf7d0">
+          <div style="font-size:.8rem;color:#166534;display:flex;align-items:center;gap:8px">
+            🔒 100% Secure Payment
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-bottom" style="max-width:1280px;margin:0 auto;padding:24px">
+    <span>&copy; 2025 ShopElite. All rights reserved.</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

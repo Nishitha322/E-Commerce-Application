@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Dashboard — ShopElite</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo">
+      <div class="logo-icon">🛍</div>
+      Shop<span>Elite</span>
+    </a>
+    <div class="navbar-search">
+      <input id="nav-search-input" type="text" placeholder="Search products...">
+      <button id="nav-search-btn">Search</button>
+    </div>
+    <nav class="navbar-nav">
+      <a href="index.html"    class="nav-link">Home</a>
+      <a href="products.html" class="nav-link">Products</a>
+      <a href="orders.html"   class="nav-link hide-mobile">Orders</a>
+      <a href="cart.html"     class="nav-link nav-cart-badge">
+        🛒 Cart <span id="cart-badge" class="cart-count">0</span>
+      </a>
+      <div id="auth-links">
+        <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+      </div>
+      <div id="user-menu" class="hidden" style="display:flex;align-items:center;gap:8px">
+        <a href="dashboard.html" class="nav-link active">👤 <span id="nav-username"></span></a>
+        <button id="logout-btn" class="btn btn-secondary btn-sm">Logout</button>
+      </div>
+    </nav>
+    <button class="navbar-hamburger" id="hamburger">☰</button>
+  </div>
+  <div id="mobile-nav" class="hidden" style="background:rgba(15,23,42,.98);padding:12px 24px;border-top:1px solid rgba(255,255,255,.06)">
+    <a href="products.html"    class="nav-link" style="display:block;padding:10px 0">Products</a>
+    <a href="cart.html"        class="nav-link" style="display:block;padding:10px 0">Cart</a>
+    <a href="orders.html"      class="nav-link" style="display:block;padding:10px 0">Orders</a>
+  </div>
+</nav>
+
+<!-- Dashboard Hero -->
+<div style="background:var(--gradient-hero);padding:48px 24px">
+  <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap">
+    <div>
+      <div style="font-size:.8rem;font-weight:600;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">My Account</div>
+      <h1 style="color:#fff;font-size:2rem;margin-bottom:6px">Welcome, <span style="color:#93c5fd" id="welcome-name">...</span></h1>
+      <p style="color:rgba(255,255,255,.6)">Manage your account, orders, and wishlist</p>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <a href="products.html" class="btn btn-white">🛍 Shop Now</a>
+      <a href="orders.html"   class="btn btn-white">📦 View Orders</a>
+    </div>
+  </div>
+</div>
+
+<section class="section-sm" style="background:#f8fafc">
+  <div class="container">
+
+    <!-- Stats Cards -->
+    <div class="dashboard-grid">
+      <div class="stat-card blue">
+        <div class="stat-card-icon">📦</div>
+        <div>
+          <div class="stat-value" id="stat-total-orders">—</div>
+          <div class="stat-label">Total Orders</div>
+        </div>
+      </div>
+      <div class="stat-card amber">
+        <div class="stat-card-icon">⚙</div>
+        <div>
+          <div class="stat-value" id="stat-active-orders">—</div>
+          <div class="stat-label">Active Orders</div>
+        </div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-card-icon">✅</div>
+        <div>
+          <div class="stat-value" id="stat-delivered">—</div>
+          <div class="stat-label">Delivered</div>
+        </div>
+      </div>
+      <div class="stat-card rose">
+        <div class="stat-card-icon">💳</div>
+        <div>
+          <div class="stat-value" id="stat-pending-payment">—</div>
+          <div class="stat-label">Pending Payments</div>
+        </div>
+      </div>
+      <div class="stat-card blue">
+        <div class="stat-card-icon">🛒</div>
+        <div>
+          <div class="stat-value" id="stat-cart-items">—</div>
+          <div class="stat-label">Cart Items</div>
+        </div>
+      </div>
+      <div class="stat-card purple">
+        <div class="stat-card-icon">❤</div>
+        <div>
+          <div class="stat-value" id="stat-wishlist">—</div>
+          <div class="stat-label">Wishlist</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Orders + Wishlist -->
+    <div class="dashboard-tables">
+      <!-- Recent Orders -->
+      <div class="table-card">
+        <div class="table-card-header">
+          <h3>Recent Orders</h3>
+          <a href="orders.html" class="btn btn-secondary btn-sm">View All</a>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead><tr><th>Order #</th><th>Date</th><th>Amount</th><th>Payment</th><th>Status</th></tr></thead>
+            <tbody id="recent-orders-list"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Wishlist -->
+      <div class="table-card">
+        <div class="table-card-header">
+          <h3>❤ Wishlist</h3>
+          <a href="products.html" class="btn btn-secondary btn-sm">Browse</a>
+        </div>
+        <div id="wishlist-items"></div>
+      </div>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="grid-3" style="margin-top:28px">
+      <a href="products.html" style="text-decoration:none">
+        <div style="background:#fff;border-radius:16px;padding:24px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.06);border:1px solid #f1f5f9;transition:all .25s;cursor:pointer" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 10px 40px rgba(0,0,0,.1)'" onmouseout="this.style.transform='';this.style.boxShadow='0 1px 3px rgba(0,0,0,.06)'">
+          <div style="font-size:2.5rem;margin-bottom:12px">🛍</div>
+          <h4 style="color:#0f172a">Browse Products</h4>
+          <p style="font-size:.85rem;margin-top:4px">Explore our catalog</p>
+        </div>
+      </a>
+      <a href="orders.html" style="text-decoration:none">
+        <div style="background:#fff;border-radius:16px;padding:24px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.06);border:1px solid #f1f5f9;transition:all .25s;cursor:pointer" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 10px 40px rgba(0,0,0,.1)'" onmouseout="this.style.transform='';this.style.boxShadow='0 1px 3px rgba(0,0,0,.06)'">
+          <div style="font-size:2.5rem;margin-bottom:12px">📦</div>
+          <h4 style="color:#0f172a">Track Orders</h4>
+          <p style="font-size:.85rem;margin-top:4px">Check delivery status</p>
+        </div>
+      </a>
+      <a href="cart.html" style="text-decoration:none">
+        <div style="background:#fff;border-radius:16px;padding:24px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.06);border:1px solid #f1f5f9;transition:all .25s;cursor:pointer" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 10px 40px rgba(0,0,0,.1)'" onmouseout="this.style.transform='';this.style.boxShadow='0 1px 3px rgba(0,0,0,.06)'">
+          <div style="font-size:2.5rem;margin-bottom:12px">🛒</div>
+          <h4 style="color:#0f172a">My Cart</h4>
+          <p style="font-size:.85rem;margin-top:4px">Review & checkout</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-bottom" style="max-width:1280px;margin:0 auto;padding:24px">
+    <span>&copy; 2025 ShopElite. All rights reserved.</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

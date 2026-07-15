@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products — ShopElite</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo">
+      <div class="logo-icon">🛍</div>
+      Shop<span>Elite</span>
+    </a>
+    <div class="navbar-search">
+      <input id="nav-search-input" type="text" placeholder="Search products, brands...">
+      <button id="nav-search-btn">Search</button>
+    </div>
+    <nav class="navbar-nav">
+      <a href="index.html"    class="nav-link">Home</a>
+      <a href="products.html" class="nav-link">Products</a>
+      <a href="orders.html"   class="nav-link hide-mobile">Orders</a>
+      <a href="cart.html"     class="nav-link nav-cart-badge">
+        🛒 Cart <span id="cart-badge" class="cart-count">0</span>
+      </a>
+      <div id="auth-links">
+        <a href="login.html"    class="btn btn-outline btn-sm">Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+      </div>
+      <div id="user-menu" class="hidden" style="display:flex;align-items:center;gap:8px">
+        <a href="dashboard.html" class="nav-link">👤 <span id="nav-username"></span></a>
+        <button id="logout-btn" class="btn btn-secondary btn-sm">Logout</button>
+      </div>
+    </nav>
+    <button class="navbar-hamburger" id="hamburger">☰</button>
+  </div>
+  <div id="mobile-nav" class="hidden" style="background:rgba(15,23,42,.98);padding:12px 24px;border-top:1px solid rgba(255,255,255,.06)">
+    <a href="cart.html"      class="nav-link" style="display:block;padding:10px 0">Cart</a>
+    <a href="orders.html"    class="nav-link" style="display:block;padding:10px 0">Orders</a>
+    <a href="dashboard.html" class="nav-link" style="display:block;padding:10px 0">Dashboard</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <h1>Our Products</h1>
+  <p>Browse our extensive catalog of premium products</p>
+  <div class="breadcrumb">
+    <a href="index.html">Home</a><span>/</span><span class="current">Products</span>
+  </div>
+</div>
+
+<section class="section-sm" style="background:#f8fafc">
+  <div class="container">
+    <!-- Search & Sort Bar -->
+    <div class="search-filter-bar">
+      <div class="search-wrap">
+        <span class="icon">🔍</span>
+        <input class="form-input" id="product-search" placeholder="Search products, brands, categories...">
+      </div>
+      <select class="form-select" id="category-select" style="width:200px">
+        <option value="">All Categories</option>
+      </select>
+      <select class="form-select" id="sort-select" style="width:180px">
+        <option value="">Sort: Default</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="rating">Highest Rated</option>
+        <option value="name">Name: A-Z</option>
+      </select>
+      <span class="filter-count" id="product-count"></span>
+    </div>
+
+    <div class="products-layout">
+      <!-- Filter Sidebar -->
+      <aside class="filter-sidebar">
+        <div class="filter-title">🎛 Filters</div>
+
+        <div class="filter-section">
+          <div class="filter-section-title">Category</div>
+          <div id="category-filter-list">
+            <div style="color:#94a3b8;font-size:.8rem">Loading...</div>
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <div class="filter-section-title">Price Range</div>
+          <div class="price-inputs">
+            <input type="number" id="price-min" placeholder="Min ₹">
+            <span>—</span>
+            <input type="number" id="price-max" placeholder="Max ₹">
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <div class="filter-section-title">Availability</div>
+          <div class="filter-option"><input type="checkbox" id="instock" checked onchange="filterProducts()"><label for="instock">In Stock</label></div>
+          <div class="filter-option"><input type="checkbox" id="allstock" checked onchange="filterProducts()"><label for="allstock">All Items</label></div>
+        </div>
+
+        <div class="filter-section">
+          <div class="filter-section-title">Rating</div>
+          <div class="filter-option"><input type="radio" name="rating" id="r4" value="4" onchange="filterProducts()"><label for="r4">★★★★+ (4 & above)</label></div>
+          <div class="filter-option"><input type="radio" name="rating" id="r3" value="3" onchange="filterProducts()"><label for="r3">★★★+ (3 & above)</label></div>
+          <div class="filter-option"><input type="radio" name="rating" id="rall" value="" checked onchange="filterProducts()"><label for="rall">All Ratings</label></div>
+        </div>
+
+        <button class="btn btn-secondary btn-sm" style="width:100%;justify-content:center" onclick="clearFilters()">
+          Clear All Filters
+        </button>
+      </aside>
+
+      <!-- Products Grid -->
+      <div>
+        <div id="products-container" class="products-grid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-bottom" style="max-width:1280px;margin:0 auto;padding:24px">
+    <span>&copy; 2025 ShopElite. All rights reserved.</span>
+    <div style="display:flex;gap:12px">
+      <a href="index.html" style="color:rgba(255,255,255,.5);font-size:.85rem">Home</a>
+      <a href="products.html" style="color:rgba(255,255,255,.5);font-size:.85rem">Products</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+function clearFilters() {
+  document.getElementById('product-search').value = '';
+  document.getElementById('category-select').value = '';
+  document.getElementById('sort-select').value = '';
+  document.getElementById('price-min').value = '';
+  document.getElementById('price-max').value = '';
+  document.querySelectorAll('#category-filter-list input[type=checkbox]').forEach(cb => { cb.checked = false; });
+  const catAll = document.getElementById('cat-all');
+  if (catAll) catAll.checked = true;
+  document.getElementById('rall').checked = true;
+  filterProducts();
+}
+</script>
+</body>
+</html>

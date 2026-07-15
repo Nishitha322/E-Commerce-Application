@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders — ShopElite</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo">
+      <div class="logo-icon">🛍</div>
+      Shop<span>Elite</span>
+    </a>
+    <div class="navbar-search">
+      <input id="nav-search-input" type="text" placeholder="Search products...">
+      <button id="nav-search-btn">Search</button>
+    </div>
+    <nav class="navbar-nav">
+      <a href="index.html"    class="nav-link">Home</a>
+      <a href="products.html" class="nav-link">Products</a>
+      <a href="orders.html"   class="nav-link active">Orders</a>
+      <a href="cart.html"     class="nav-link nav-cart-badge">
+        🛒 Cart <span id="cart-badge" class="cart-count">0</span>
+      </a>
+      <div id="auth-links">
+        <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+      </div>
+      <div id="user-menu" class="hidden" style="display:flex;align-items:center;gap:8px">
+        <a href="dashboard.html" class="nav-link">👤 <span id="nav-username"></span></a>
+        <button id="logout-btn" class="btn btn-secondary btn-sm">Logout</button>
+      </div>
+    </nav>
+    <button class="navbar-hamburger" id="hamburger">☰</button>
+  </div>
+  <div id="mobile-nav" class="hidden" style="background:rgba(15,23,42,.98);padding:12px 24px;border-top:1px solid rgba(255,255,255,.06)">
+    <a href="products.html" class="nav-link" style="display:block;padding:10px 0">Products</a>
+    <a href="cart.html"     class="nav-link" style="display:block;padding:10px 0">Cart</a>
+    <a href="dashboard.html" class="nav-link" style="display:block;padding:10px 0">Dashboard</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <h1>My Orders</h1>
+  <p>Track your orders and view order history</p>
+  <div class="breadcrumb">
+    <a href="index.html">Home</a><span>/</span><span class="current">Orders</span>
+  </div>
+</div>
+
+<section class="section-sm" style="background:#f8fafc">
+  <div class="container">
+    <!-- Filter Tabs -->
+    <div class="admin-tabs" style="max-width:640px;margin:0 auto 32px">
+      <button class="admin-tab active" onclick="filterOrders(this,'all')">All Orders</button>
+      <button class="admin-tab" onclick="filterOrders(this,'Processing')">Processing</button>
+      <button class="admin-tab" onclick="filterOrders(this,'Shipped')">Shipped</button>
+      <button class="admin-tab" onclick="filterOrders(this,'Delivered')">Delivered</button>
+    </div>
+
+    <div id="orders-list" class="orders-list"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-bottom" style="max-width:1280px;margin:0 auto;padding:24px">
+    <span>&copy; 2025 ShopElite. All rights reserved.</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+let allOrders = [];
+
+async function loadOrdersFiltered() {
+  const user = Session.get();
+  const container = document.getElementById('orders-list');
+  if (!user) {
+    container.innerHTML = `<div class="empty-state"><div class="icon">🔒</div><h3>Please login</h3><p>Login to view your orders</p><a href="login.html" class="btn btn-primary">Login</a></div>`;
+    return;
+  }
+  const { ok, data } = await apiFetch(`${API}/orders/?customer_name=${encodeURIComponent(user.full_name)}`);
+  if (!ok) return;
+  allOrders = data.orders;
+  renderOrders(allOrders);
+}
+
+function renderOrders(orders) {
+  const container = document.getElementById('orders-list');
+  if (!orders.length) {
+    container.innerHTML = `<div class="empty-state"><div class="icon">📦</div><h3>No orders found</h3><p>No orders match this filter</p><a href="products.html" class="btn btn-primary">Shop Now</a></div>`;
+    return;
+  }
+  container.innerHTML = orders.map(orderCardHtml).join('');
+}
+
+function filterOrders(btn, status) {
+  document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  const filtered = status === 'all' ? allOrders : allOrders.filter(o => o.delivery_status === status);
+  renderOrders(filtered);
+}
+
+// Override default orders init to use filtered version
+document.addEventListener('DOMContentLoaded', () => {
+  if (location.pathname.split('/').pop() === 'orders.html') {
+    loadOrdersFiltered();
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — ShopElite</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body style="background:#f8fafc">
+
+<!-- Admin Navbar -->
+<nav class="navbar" style="background:rgba(15,23,42,.98)">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo">
+      <div class="logo-icon">🛍</div>
+      Shop<span>Elite</span>
+      <span style="background:#ef4444;color:#fff;font-size:.65rem;font-weight:700;padding:2px 8px;border-radius:99px;margin-left:6px">ADMIN</span>
+    </a>
+    <nav class="navbar-nav" style="margin-left:auto">
+      <a href="index.html"    class="nav-link">Storefront</a>
+      <a href="products.html" class="nav-link">View Shop</a>
+      <div id="auth-links">
+        <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+      </div>
+      <div id="user-menu" class="hidden" style="display:flex;align-items:center;gap:8px">
+        <span class="nav-link" style="color:rgba(255,255,255,.7)">👤 <span id="nav-username"></span></span>
+        <button id="logout-btn" class="btn btn-secondary btn-sm">Logout</button>
+      </div>
+    </nav>
+  </div>
+</nav>
+
+<!-- Admin Header -->
+<div style="background:var(--gradient-hero);padding:40px 24px;margin-bottom:0">
+  <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap">
+    <div>
+      <div style="font-size:.75rem;font-weight:700;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">Admin Panel</div>
+      <h1 style="color:#fff;font-size:2rem">Store Dashboard</h1>
+      <p style="color:rgba(255,255,255,.6);margin-top:4px">Manage your entire store from one place</p>
+    </div>
+    <div style="display:flex;gap:12px">
+      <a href="products.html" class="btn btn-white">🛍 View Store</a>
+    </div>
+  </div>
+</div>
+
+<section class="section-sm">
+  <div class="container">
+
+    <!-- Admin Stats -->
+    <div class="dashboard-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:32px">
+      <div class="stat-card blue">
+        <div class="stat-card-icon">👥</div>
+        <div>
+          <div class="stat-value" id="admin-stat-customers">—</div>
+          <div class="stat-label">Total Customers</div>
+        </div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-card-icon">📦</div>
+        <div>
+          <div class="stat-value" id="admin-stat-products">—</div>
+          <div class="stat-label">Total Products</div>
+        </div>
+      </div>
+      <div class="stat-card amber">
+        <div class="stat-card-icon">🛒</div>
+        <div>
+          <div class="stat-value" id="admin-stat-orders">—</div>
+          <div class="stat-label">Total Orders</div>
+        </div>
+      </div>
+      <div class="stat-card purple">
+        <div class="stat-card-icon">💰</div>
+        <div>
+          <div class="stat-value" id="admin-stat-revenue" style="font-size:1.4rem">—</div>
+          <div class="stat-label">Total Revenue</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Tabs -->
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-tab="customers">👥 Customers</button>
+      <button class="admin-tab" data-tab="categories">🏷 Categories</button>
+      <button class="admin-tab" data-tab="products">📱 Products</button>
+      <button class="admin-tab" data-tab="cart">🛒 Shopping Cart</button>
+      <button class="admin-tab" data-tab="orders">📋 Orders</button>
+    </div>
+
+    <!-- Tab Content -->
+    <div id="admin-tab-content" style="background:#fff;border-radius:20px;padding:28px;box-shadow:0 1px 3px rgba(0,0,0,.06);border:1px solid #f1f5f9">
+      <div style="text-align:center;padding:40px"><div class="spinner" style="margin:0 auto"></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-bottom" style="max-width:1280px;margin:0 auto;padding:24px">
+    <span>&copy; 2025 ShopElite Admin Panel. All rights reserved.</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

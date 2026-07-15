@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — ShopElite</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="auth-page">
+  <div class="container">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <div class="logo-icon">🛍</div>
+        <span>ShopElite</span>
+      </div>
+      <h1 class="auth-title">Welcome Back</h1>
+      <p class="auth-subtitle">Sign in to your account to continue shopping</p>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="email">Email Address</label>
+          <div class="input-icon-group">
+            <span class="icon">✉</span>
+            <input class="form-input" type="email" id="email" placeholder="Enter your email" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <div class="input-icon-group" style="position:relative">
+            <span class="icon">🔒</span>
+            <input class="form-input" type="password" id="password" placeholder="Enter your password" required>
+            <button type="button" class="password-toggle" onclick="togglePassword('password','pwd-toggle')">
+              <span id="pwd-toggle">👁</span>
+            </button>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
+          <label style="display:flex;align-items:center;gap:8px;font-size:.875rem;cursor:pointer">
+            <input type="checkbox" style="accent-color:#2563eb"> Remember me
+          </label>
+          <a href="#" style="font-size:.875rem;color:#2563eb;font-weight:600">Forgot Password?</a>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:14px">
+          Sign In →
+        </button>
+      </form>
+
+      <div class="auth-divider">or continue with</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px">
+        <button class="btn btn-secondary" style="justify-content:center" onclick="showToast('Google login coming soon','info')">
+          G Google
+        </button>
+        <button class="btn btn-secondary" style="justify-content:center" onclick="showToast('Facebook login coming soon','info')">
+          f Facebook
+        </button>
+      </div>
+
+      <p class="auth-footer-text">Don't have an account? <a href="register.html">Create one free</a></p>
+      <p style="text-align:center;margin-top:12px;font-size:.8rem;color:#94a3b8">
+        Admin? <a href="admin-dashboard.html" style="color:#2563eb;font-weight:600">Go to Admin Dashboard</a>
+      </p>
+
+      <!-- Test Credentials Helper -->
+      <div style="margin-top:20px;padding:14px;background:#f0fdf4;border-radius:12px;border:1px solid #bbf7d0">
+        <div style="font-size:.75rem;font-weight:700;color:#15803d;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Test Account</div>
+        <div style="font-size:.825rem;color:#166534">
+          📧 rahul@gmail.com<br>
+          🔑 rahul123
+        </div>
+        <button type="button" onclick="fillTestCreds()" class="btn btn-sm" style="background:#dcfce7;color:#15803d;margin-top:8px;border:none">
+          Auto-fill →
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+function togglePassword(inputId, toggleId) {
+  const input  = document.getElementById(inputId);
+  const toggle = document.getElementById(toggleId);
+  if (input.type === 'password') { input.type = 'text'; toggle.textContent = '🙈'; }
+  else { input.type = 'password'; toggle.textContent = '👁'; }
+}
+function fillTestCreds() {
+  document.getElementById('email').value    = 'rahul@gmail.com';
+  document.getElementById('password').value = 'rahul123';
+}
+</script>
+</body>
+</html>
